@@ -34,6 +34,7 @@ const $ = (sel, root = document) => root.querySelector(sel);
 async function gh(path, { method = 'GET', body, accept = 'application/vnd.github+json', raw = false } = {}) {
     const res = await fetch(path.startsWith('http') ? path : `${API}${path}`, {
         method,
+        cache: 'no-store',
         headers: {
             Accept: accept,
             Authorization: `Bearer ${state.token}`,
@@ -80,9 +81,26 @@ function repoPath(suffix = '') {
 }
 
 async function loadRemoteContent() {
-    const meta = await gh(repoPath(`/contents/${CONTENT_PATH}?ref=${encodeURIComponent(state.branch)}`));
-    const text = await gh(repoPath(`/contents/${CONTENT_PATH}?ref=${encodeURIComponent(state.branch)}`), { accept: 'application/vnd.github.raw', raw: true });
+    // Una sola petición: la respuesta trae el archivo en base64. Pedir la misma URL dos veces con
+    // distinto Accept hacía que el navegador devolviera la respuesta en caché equivocada.
+    const meta = await gh(repoPath(`/contents/${CONTENT_PATH}?ref=${encodeURIComponent(state.branch)}&t=${Date.now()}`));
+    const bytes = Uint8Array.from(atob(String(meta.content || '').replace(/\s/g, '')), (c) => c.charCodeAt(0));
+    const text = new TextDecoder('utf-8').decode(bytes);
     return { sha: meta.sha, text };
+}
+
+/** Comprueba que el objeto parece realmente el contenido del portafolio y no otra cosa. */
+function assertValidContent(content) {
+    const required = ['site', 'hero', 'ui', 'contact'];
+    const missing = required.filter((key) => !content || typeof content[key] !== 'object');
+    if (missing.length || !content.site?.name) {
+        throw new Error(`El contenido no es válido (faltan: ${missing.join(', ') || 'site.name'}). No se publicó nada. Recarga el panel e inténtalo de nuevo.`);
+    }
+}
+
+/** Rutas de archivos del repo que el contenido usa (img/…, docs/…). */
+function localFileRefs(content) {
+    return [...usedPaths(content)].filter((v) => /^(img|docs)\/[^\s]+\.[a-z0-9]{2,5}$/i.test(v));
 }
 
 function blobToBase64(blob) {
@@ -101,9 +119,19 @@ async function publish(message) {
         const ok = confirm('El contenido cambió en GitHub desde que abriste el panel (quizás desde otra pestaña). ¿Publicar de todas formas y reemplazarlo?');
         if (!ok) throw new Error('Publicación cancelada.');
     }
+    assertValidContent(state.draft);
     const ref = await gh(repoPath(`/git/ref/heads/${encodeURIComponent(state.branch)}`));
     const headSha = ref.object.sha;
     const headCommit = await gh(repoPath(`/git/commits/${headSha}`));
+
+    // Cada archivo que el contenido usa debe existir en el repo o estar subido en esta sesión.
+    const headTree = await gh(repoPath(`/git/trees/${headCommit.tree.sha}?recursive=1`));
+    const inRepo = new Set((headTree.tree || []).map((t) => t.path));
+    const missing = localFileRefs(state.draft).filter((p) => !inRepo.has(p) && !state.pending.has(p));
+    if (missing.length && !headTree.truncated) {
+        throw new Error(`Estos archivos no están en el repositorio ni subidos en esta sesión: ${missing.join(', ')}. `
+            + 'Vuelve a subirlos (pasa si recargaste la página después de subirlos) y publica de nuevo.');
+    }
 
     const tree = [];
     const used = usedPaths(state.draft);
@@ -465,6 +493,7 @@ function control(field, get, set, rerender) {
                 try {
                     const parsed = JSON.parse(ta.value);
                     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Debe ser un objeto.');
+                    assertValidContent(parsed);
                     state.draft = parsed;
                     changed();
                     wrap.querySelector('.json-status').textContent = 'Aplicado.';
@@ -700,13 +729,17 @@ async function login(token, remember) {
         state.original = remote.text;
         state.originalSha = remote.sha;
         state.draft = JSON.parse(remote.text);
+        assertValidContent(state.draft);
 
         const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
-        if (saved?.draft && JSON.stringify(saved.draft) !== JSON.stringify(state.draft)) {
+        if (saved?.draft?.site?.name && saved.draft.ui && JSON.stringify(saved.draft) !== JSON.stringify(state.draft)) {
             const msg = saved.base === remote.sha
                 ? 'Tienes un borrador sin publicar de una sesión anterior. ¿Quieres recuperarlo?'
                 : 'Tienes un borrador anterior, pero el contenido publicado cambió desde entonces. ¿Recuperar el borrador de todas formas?';
-            if (confirm(msg)) state.draft = saved.draft;
+            if (confirm(msg)) {
+                state.draft = saved.draft;
+                toast('Borrador recuperado. Los archivos que habías subido sin publicar no se guardan al recargar: vuelve a subirlos antes de publicar.', 'info', 15000);
+            }
             else localStorage.removeItem(DRAFT_KEY);
         }
 
