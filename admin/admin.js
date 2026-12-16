@@ -45,12 +45,34 @@ async function gh(path, { method = 'GET', body, accept = 'application/vnd.github
     if (!res.ok) {
         let message = `${res.status}`;
         try { message = (await res.json()).message || message; } catch { /* sin cuerpo */ }
-        const err = new Error(`GitHub: ${message}`);
+        const err = new Error(friendlyError(res.status, message));
         err.status = res.status;
         throw err;
     }
     if (res.status === 204) return null;
     return raw ? res.text() : res.json();
+}
+
+const TOKEN_HELP = 'En GitHub ve a Settings → Developer settings → Fine-grained tokens, abre tu token, '
+    + 'y en "Repository permissions" pon "Contents" en "Read and write". Guarda los cambios: el token sigue siendo el mismo, '
+    + 'así que solo vuelve a intentarlo aquí.';
+
+function friendlyError(status, message) {
+    if (status === 401) return 'El token no es válido o ya venció. Crea uno nuevo y vuelve a entrar.';
+    if (status === 403 && /not accessible by personal access token/i.test(message)) {
+        return `Tu token no tiene permiso para guardar cambios en el repositorio. ${TOKEN_HELP}`;
+    }
+    if (status === 404) return `GitHub no encontró el recurso (${message}). Revisa que el token tenga acceso al repositorio ${state.owner}/${state.repo}.`;
+    if (status === 403 && /rate limit/i.test(message)) return 'GitHub limitó las peticiones por un rato. Espera unos minutos e inténtalo de nuevo.';
+    return `GitHub: ${message}`;
+}
+
+/**
+ * Comprueba que el token puede escribir. Crea un blob vacío que no se usa en ningún commit
+ * (GitHub lo descarta solo), porque la API no dice qué permisos tiene un token fine-grained.
+ */
+async function checkWriteAccess() {
+    await gh(repoPath('/git/blobs'), { method: 'POST', body: { content: '', encoding: 'utf-8' } });
 }
 
 function repoPath(suffix = '') {
@@ -161,6 +183,8 @@ function toast(message, kind = 'info', timeout = 5000) {
     el.className = `toast toast-${kind}`;
     el.setAttribute('role', kind === 'error' ? 'alert' : 'status');
     el.innerHTML = message;
+    el.title = 'Clic para cerrar';
+    el.addEventListener('click', (e) => { if (!e.target.closest('a')) el.remove(); });
     $('#toasts').appendChild(el);
     if (timeout) setTimeout(() => el.remove(), timeout);
     return el;
@@ -669,7 +693,8 @@ async function login(token, remember) {
     try {
         state.user = await gh('/user');
         const repo = await gh(repoPath());
-        if (!repo.permissions?.push) throw new Error('El token no tiene permiso de escritura en este repositorio.');
+        if (repo.permissions && !repo.permissions.push) throw new Error('Tu cuenta no tiene permiso de escritura en este repositorio.');
+        await checkWriteAccess();
         state.branch = state.branch || repo.default_branch;
         const remote = await loadRemoteContent();
         state.original = remote.text;
@@ -697,7 +722,7 @@ async function login(token, remember) {
         updateDirty();
     } catch (err) {
         state.token = '';
-        status.textContent = err.status === 401 ? 'Token inválido o vencido.' : err.message;
+        status.textContent = err.message;
     }
 }
 
@@ -748,7 +773,7 @@ async function init() {
             renderSection();
         } catch (err) {
             working.remove();
-            toast(esc(err.message), 'error', 10000);
+            toast(esc(err.message), 'error', 30000);
         } finally {
             updateDirty();
         }
