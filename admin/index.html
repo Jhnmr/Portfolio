@@ -31,9 +31,10 @@
                     <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a>.</li>
                     <li>Nombre: <em>Panel portafolio</em>. Vencimiento: 90 días (o el que prefieras).</li>
                     <li><strong>Repository access</strong> → <em>Only select repositories</em> → elige <strong>Portfolio</strong>. Si quieres importar repos privados, agrégalos también.</li>
-                    <li><strong>Permissions → Repository permissions → Contents</strong>: <em>Read and write</em>.</li>
+                    <li>En <strong>Permissions → Repository permissions</strong>, busca <strong>Contents</strong> y cámbialo a <strong>Read and write</strong>. Si solo dice <em>Read-only</em>, el panel no podrá guardar.</li>
                     <li>Genera el token, cópialo y pégalo aquí.</li>
                 </ol>
+                <p class="muted">¿Ya tienes un token pero sale "Resource not accessible"? No crees otro: en GitHub abre <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">tus tokens</a>, edita el tuyo y cambia <strong>Contents</strong> a <strong>Read and write</strong>.</p>
                 <p class="muted">El token solo se guarda en este navegador y solo se envía a api.github.com. Nunca se sube al repo. Si lo pierdes o sospechas de él, bórralo en GitHub y crea otro.</p>
             </details>
         </form>
