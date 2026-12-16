@@ -1,0 +1,828 @@
+{
+  "meta": {
+    "version": 1,
+    "updatedAt": "2026-12-16"
+  },
+  "site": {
+    "name": "Daniel Argüello Martínez",
+    "logoShort": "DA",
+    "logoText": "Portfolio",
+    "url": "https://jhnmr.github.io/Portfolio/",
+    "githubUser": "Jhnmr",
+    "repo": "Portfolio",
+    "branch": "main",
+    "sortProjectsByUpdate": true,
+    "favicon": "img/favicon.ico",
+    "photo": "img/daniel.webp",
+    "photoAlt": {
+      "es": "Foto de Daniel Argüello Martínez",
+      "en": "Photo of Daniel Argüello Martínez"
+    },
+    "defaultLanguage": "es",
+    "cv": {
+      "es": "docs/cv-es.pdf",
+      "en": "docs/cv-es.pdf"
+    },
+    "seoDescription": {
+      "es": "Portafolio de Daniel Argüello Martínez: soporte técnico trilingüe (ES/EN/FR) y desarrollo de software. Cartago, Costa Rica.",
+      "en": "Portfolio of Daniel Argüello Martínez: trilingual technical support (ES/EN/FR) and software development. Cartago, Costa Rica."
+    }
+  },
+  "theme": {
+    "primary": "#6366f1",
+    "secondary": "#8b5cf6",
+    "accent": "#818cf8",
+    "darkPrimary": "#a78bfa",
+    "darkSecondary": "#7c3aed",
+    "defaultMode": "system"
+  },
+  "sections": {
+    "about": true,
+    "projects": true,
+    "skills": true,
+    "experience": true,
+    "education": true,
+    "certifications": true,
+    "faith": true,
+    "contact": true
+  },
+  "status": {
+    "enabled": true,
+    "kind": "working",
+    "text": {
+      "es": "Trabajando en Amazon · Estudiando AWS",
+      "en": "Working at Amazon · Studying AWS"
+    }
+  },
+  "hero": {
+    "title": {
+      "es": "Soporte Técnico Trilingüe y Desarrollador de Software",
+      "en": "Trilingual Technical Support & Software Developer"
+    },
+    "tagline": {
+      "es": "Resuelvo problemas técnicos y construyo soluciones digitales prácticas y seguras.",
+      "en": "I solve technical problems and build practical, secure digital solutions."
+    }
+  },
+  "about": {
+    "greeting": {
+      "es": "¡Hola! Soy",
+      "en": "Hi! I'm"
+    },
+    "paragraphs": [
+      {
+        "es": "Profesional multilingüe con amplio conocimiento tecnológico, mentalidad proactiva y muchas ganas de aprender y crecer. Me desenvuelvo bien en entornos dinámicos y veo cada reto como una oportunidad para innovar, conectar y generar un impacto real.",
+        "en": "A multilingual professional with extensive technological knowledge, a proactive mindset, and a strong drive for continuous learning and growth. I thrive in dynamic environments, leveraging challenges as opportunities to innovate, connect, and make a meaningful impact."
+      },
+      {
+        "es": "Actualmente curso Ingeniería Informática en la Universidad Estatal a Distancia (UNED) y estudio AWS, combinando la experiencia en soporte con el desarrollo de software.",
+        "en": "I'm currently studying Computer Engineering at Universidad Estatal a Distancia (UNED) and learning AWS, combining my support experience with software development."
+      }
+    ],
+    "stats": [
+      {
+        "value": "auto:projects",
+        "label": {
+          "es": "Proyectos",
+          "en": "Projects"
+        },
+        "icon": "fas fa-code"
+      },
+      {
+        "value": "auto:languages",
+        "label": {
+          "es": "Idiomas",
+          "en": "Languages"
+        },
+        "icon": "fas fa-language"
+      },
+      {
+        "value": "auto:years",
+        "label": {
+          "es": "Años de experiencia",
+          "en": "Years of experience"
+        },
+        "icon": "fas fa-briefcase"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "store",
+      "visibility": "public",
+      "repo": "Store",
+      "title": {
+        "es": "Tienda Virtual",
+        "en": "Online Store"
+      },
+      "description": {
+        "es": "E-commerce con catálogo de productos y carrito de compras.",
+        "en": "E-commerce with product catalog and shopping cart."
+      },
+      "image": "img/imagen1.webp",
+      "demo": "https://jhnmr.github.io/Store/",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "status": "completed",
+      "readme": "",
+      "pinned": false
+    },
+    {
+      "id": "notas",
+      "visibility": "public",
+      "repo": "NotasApp",
+      "title": {
+        "es": "Gestor de Notas",
+        "en": "Notes Manager"
+      },
+      "description": {
+        "es": "Aplicación de escritorio para gestionar notas personales.",
+        "en": "Desktop application to manage personal notes."
+      },
+      "image": "img/imagen2.png",
+      "demo": "",
+      "tech": [
+        "Java",
+        "Swing",
+        "SQLite"
+      ],
+      "status": "completed",
+      "readme": "",
+      "pinned": false
+    },
+    {
+      "id": "conversor",
+      "visibility": "public",
+      "repo": "ConversorApp",
+      "title": {
+        "es": "Conversor de Divisas",
+        "en": "Currency Converter"
+      },
+      "description": {
+        "es": "App móvil para convertir monedas en tiempo real.",
+        "en": "Mobile app for real-time currency conversion."
+      },
+      "image": "img/imagen3.png",
+      "demo": "",
+      "tech": [
+        "Android Studio",
+        "Java",
+        "API REST"
+      ],
+      "status": "completed",
+      "readme": "",
+      "pinned": false
+    },
+    {
+      "id": "salon",
+      "visibility": "public",
+      "repo": "Barberia",
+      "title": {
+        "es": "Salón y Barbería",
+        "en": "Salon & Barbershop"
+      },
+      "description": {
+        "es": "Sitio web para gestionar barberías y salones de belleza, con citas por WhatsApp.",
+        "en": "Website to manage barbershops and beauty salons, with WhatsApp appointments."
+      },
+      "image": "img/imagen4.jpg",
+      "demo": "https://jhnmr.github.io/Salon/",
+      "tech": [
+        "PHP",
+        "Laravel",
+        "Blade",
+        "JavaScript"
+      ],
+      "status": "completed",
+      "readme": "",
+      "pinned": false
+    },
+    {
+      "id": "timemanager",
+      "visibility": "public",
+      "repo": "TimeManager",
+      "title": {
+        "es": "Gestor de Tiempos",
+        "en": "Time Manager"
+      },
+      "description": {
+        "es": "Sistema de gestión de tiempos libres con macros.",
+        "en": "Free-time management system built with macros."
+      },
+      "image": "img/imagen5.png",
+      "demo": "",
+      "tech": [
+        "Excel",
+        "VBA"
+      ],
+      "status": "completed",
+      "readme": "",
+      "pinned": false
+    },
+    {
+      "id": "portfolio",
+      "visibility": "public",
+      "repo": "Portfolio",
+      "title": {
+        "es": "Portafolio en línea",
+        "en": "Online Portfolio"
+      },
+      "description": {
+        "es": "Este portafolio, editable desde su propio panel de administración.",
+        "en": "This portfolio, editable from its own admin panel."
+      },
+      "image": "img/imagen6.png",
+      "demo": "https://jhnmr.github.io/Portfolio/",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "status": "in-progress",
+      "readme": "",
+      "pinned": false
+    }
+  ],
+  "skills": {
+    "technical": [
+      {
+        "name": "PHP",
+        "icon": "fab fa-php",
+        "level": 70
+      },
+      {
+        "name": "JavaScript",
+        "icon": "fab fa-js",
+        "level": 60
+      },
+      {
+        "name": "Java",
+        "icon": "fab fa-java",
+        "level": 60
+      },
+      {
+        "name": "C#",
+        "icon": "fas fa-hashtag",
+        "level": 50
+      },
+      {
+        "name": "Python",
+        "icon": "fab fa-python",
+        "level": 40
+      },
+      {
+        "name": "C++",
+        "icon": "fas fa-code",
+        "level": 30
+      },
+      {
+        "name": "AWS",
+        "icon": "fab fa-aws",
+        "level": 25
+      }
+    ],
+    "tools": [
+      "Windows",
+      "Active Directory",
+      "ServiceNow",
+      "Redes",
+      "Git",
+      "SQL",
+      "Microsoft Office"
+    ],
+    "soft": [
+      {
+        "name": {
+          "es": "Trabajo en equipo",
+          "en": "Teamwork"
+        },
+        "icon": "fas fa-users"
+      },
+      {
+        "name": {
+          "es": "Resolución de problemas",
+          "en": "Problem solving"
+        },
+        "icon": "fas fa-lightbulb"
+      },
+      {
+        "name": {
+          "es": "Comunicación",
+          "en": "Communication"
+        },
+        "icon": "fas fa-comments"
+      },
+      {
+        "name": {
+          "es": "Gestión del tiempo",
+          "en": "Time management"
+        },
+        "icon": "fas fa-clock"
+      },
+      {
+        "name": {
+          "es": "Adaptabilidad",
+          "en": "Adaptability"
+        },
+        "icon": "fas fa-random"
+      },
+      {
+        "name": {
+          "es": "Pensamiento crítico",
+          "en": "Critical thinking"
+        },
+        "icon": "fas fa-search"
+      }
+    ],
+    "languages": [
+      {
+        "name": {
+          "es": "Español",
+          "en": "Spanish"
+        },
+        "level": {
+          "es": "Nativo",
+          "en": "Native"
+        },
+        "percent": 100
+      },
+      {
+        "name": {
+          "es": "Inglés",
+          "en": "English"
+        },
+        "level": {
+          "es": "Experto (C2)",
+          "en": "Expert (C2)"
+        },
+        "percent": 95
+      },
+      {
+        "name": {
+          "es": "Francés",
+          "en": "French"
+        },
+        "level": {
+          "es": "Básico (A1)",
+          "en": "Beginner (A1)"
+        },
+        "percent": 20
+      }
+    ]
+  },
+  "experience": [
+    {
+      "company": "Amazon",
+      "companyUrl": "https://www.aboutamazon.com/",
+      "role": {
+        "es": "Trilingual SPS Associate Sr LM (Francés) – Seller & Brand Support (VAR)",
+        "en": "Trilingual SPS Associate Sr LM (French) – Seller & Brand Support (VAR)"
+      },
+      "type": {
+        "es": "Tiempo completo",
+        "en": "Full-time"
+      },
+      "location": {
+        "es": "Costa Rica · Remoto",
+        "en": "Costa Rica · Remote"
+      },
+      "start": "2025-04",
+      "end": "",
+      "summary": {
+        "es": "Asistencia técnica a vendedores y proveedores de Amazon en todo el mundo, en español, inglés y francés.",
+        "en": "Technical assistance to Amazon seller partners and suppliers worldwide, in Spanish, English and French."
+      },
+      "bullets": [
+        {
+          "es": "Resuelvo problemas técnicos de sistemas para socios vendedores por llamada, correo y otros canales.",
+          "en": "I solve technical system issues for seller partners through calls, email and other channels."
+        },
+        {
+          "es": "Identifico mejoras de procesos y contribuyo a un excelente ambiente de trabajo.",
+          "en": "I identify process improvements and contribute to an excellent work environment."
+        },
+        {
+          "es": "Cumplo los acuerdos de nivel de servicio (SLA) en llamadas y correos.",
+          "en": "I meet service level agreements (SLA) for calls and emails."
+        }
+      ],
+      "tech": [
+        "Customer Service",
+        "Multilingual ES/EN/FR"
+      ]
+    },
+    {
+      "company": "Recluta Talenthunter",
+      "companyUrl": "",
+      "role": {
+        "es": "Técnico de Help Desk",
+        "en": "Help Desk Technician"
+      },
+      "type": {
+        "es": "Contrato",
+        "en": "Contract"
+      },
+      "location": {
+        "es": "Cartago, Costa Rica · Presencial",
+        "en": "Cartago, Costa Rica · On-site"
+      },
+      "start": "2024-01",
+      "end": "2024-07",
+      "summary": {
+        "es": "Soporte técnico seguro y multilingüe: accesos, identidades y permisos.",
+        "en": "Secure, multilingual technical support: access, identities and permissions."
+      },
+      "bullets": [
+        {
+          "es": "Gestión de solicitudes de acceso, verificación de identidad y configuración de permisos.",
+          "en": "Managed access requests, verified user identities and configured permissions."
+        },
+        {
+          "es": "Resolución de problemas de hardware y software e instalación de aplicaciones.",
+          "en": "Resolved hardware and software issues and installed applications."
+        },
+        {
+          "es": "Monitoreo de anomalías y promoción de buenas prácticas de seguridad.",
+          "en": "Monitored for anomalies and promoted security best practices."
+        }
+      ],
+      "tech": [
+        "Help Desk",
+        "Redes",
+        "Seguridad"
+      ]
+    },
+    {
+      "company": "Edwards Lifesciences",
+      "companyUrl": "https://www.edwards.com/",
+      "role": {
+        "es": "Practicante de TI",
+        "en": "IT Intern"
+      },
+      "type": {
+        "es": "Práctica",
+        "en": "Internship"
+      },
+      "location": {
+        "es": "Cartago, Costa Rica · Presencial",
+        "en": "Cartago, Costa Rica · On-site"
+      },
+      "start": "2023-10",
+      "end": "2023-12",
+      "summary": {
+        "es": "Soporte a operaciones de TI en un entorno global y regulado.",
+        "en": "Supported IT operations in a global, regulated environment."
+      },
+      "bullets": [
+        {
+          "es": "Asistencia a usuarios con accesos seguros y gestión de permisos.",
+          "en": "Assisted users with secure account access and permission management."
+        },
+        {
+          "es": "Resolución de problemas de hardware y software.",
+          "en": "Troubleshot hardware and software issues."
+        },
+        {
+          "es": "Gestión de tickets en ServiceNow y monitoreo de actividad inusual.",
+          "en": "Handled tickets in ServiceNow and monitored unusual system activity."
+        }
+      ],
+      "tech": [
+        "Windows",
+        "Active Directory",
+        "ServiceNow",
+        "Hardware"
+      ]
+    },
+    {
+      "company": "Freelance",
+      "companyUrl": "",
+      "role": {
+        "es": "Desarrollador Web",
+        "en": "Web Developer"
+      },
+      "type": {
+        "es": "Independiente",
+        "en": "Self-employed"
+      },
+      "location": {
+        "es": "Costa Rica · Remoto",
+        "en": "Costa Rica · Remote"
+      },
+      "start": "2023-01",
+      "end": "2023-06",
+      "summary": {
+        "es": "Desarrollo de sitios web y aplicaciones para clientes.",
+        "en": "Built websites and applications for clients."
+      },
+      "bullets": [
+        {
+          "es": "Sitios web responsivos y soluciones a la medida.",
+          "en": "Responsive websites and custom solutions."
+        },
+        {
+          "es": "Optimización de rendimiento y mantenimiento.",
+          "en": "Performance optimization and maintenance."
+        }
+      ],
+      "tech": [
+        "HTML/CSS",
+        "JavaScript",
+        "PHP"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universidad Estatal a Distancia (UNED)",
+      "url": "https://www.uned.ac.cr/",
+      "degree": {
+        "es": "Ingeniería Informática",
+        "en": "Computer Engineering"
+      },
+      "start": "2024",
+      "end": "",
+      "details": [
+        {
+          "es": "Enfoque en programación y desarrollo de software.",
+          "en": "Focus on programming and software development."
+        }
+      ]
+    },
+    {
+      "institution": "Colegio Vocacional de Artes y Oficios (COVAO)",
+      "url": "",
+      "degree": {
+        "es": "Técnico Medio en Desarrollo de Software",
+        "en": "Software Development Technician"
+      },
+      "start": "2021",
+      "end": "2023",
+      "details": [
+        {
+          "es": "Bachillerato de secundaria.",
+          "en": "High school diploma."
+        }
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": {
+        "es": "AWS (en estudio)",
+        "en": "AWS (in progress)"
+      },
+      "issuer": "Amazon Web Services",
+      "date": "",
+      "status": "in-progress",
+      "url": "",
+      "file": "",
+      "image": ""
+    },
+    {
+      "name": {
+        "es": "IT Essentials: PC Hardware and Software",
+        "en": "IT Essentials: PC Hardware and Software"
+      },
+      "issuer": "Cisco Networking Academy",
+      "date": "",
+      "status": "earned",
+      "url": "",
+      "file": "",
+      "image": ""
+    },
+    {
+      "name": {
+        "es": "Networking Essentials",
+        "en": "Networking Essentials"
+      },
+      "issuer": "Cisco Networking Academy",
+      "date": "",
+      "status": "earned",
+      "url": "",
+      "file": "",
+      "image": ""
+    },
+    {
+      "name": {
+        "es": "Programming Essentials in Python",
+        "en": "Programming Essentials in Python"
+      },
+      "issuer": "Cisco Networking Academy",
+      "date": "",
+      "status": "earned",
+      "url": "",
+      "file": "",
+      "image": ""
+    },
+    {
+      "name": {
+        "es": "NDG Linux Unhatched",
+        "en": "NDG Linux Unhatched"
+      },
+      "issuer": "",
+      "date": "",
+      "status": "earned",
+      "url": "",
+      "file": "",
+      "image": ""
+    },
+    {
+      "name": {
+        "es": "Fundamentos de Marketing Digital",
+        "en": "Digital Marketing Fundamentals"
+      },
+      "issuer": "",
+      "date": "",
+      "status": "earned",
+      "url": "",
+      "file": "",
+      "image": ""
+    },
+    {
+      "name": {
+        "es": "Scrum",
+        "en": "Scrum"
+      },
+      "issuer": "",
+      "date": "",
+      "status": "earned",
+      "url": "",
+      "file": "",
+      "image": ""
+    }
+  ],
+  "faith": {
+    "title": {
+      "es": "Mi fe",
+      "en": "My faith"
+    },
+    "text": {
+      "es": "Mi fe es una parte muy importante de mi vida. Aquí comparto la página de mi comunidad de fe y las lecciones que grabo.",
+      "en": "My faith is a very important part of my life. Here I share my faith community's page and the lessons I record."
+    },
+    "links": [
+      {
+        "label": {
+          "es": "coyhwh.com",
+          "en": "coyhwh.com"
+        },
+        "url": "https://www.coyhwh.com",
+        "icon": "fas fa-globe"
+      },
+      {
+        "label": {
+          "es": "Lecciones (lista de YouTube)",
+          "en": "Lessons (YouTube playlist)"
+        },
+        "url": "https://youtube.com/playlist?list=PL5zgUJO5mmvwijRJ3QroI4SHc6Gyh7Ou3",
+        "icon": "fab fa-youtube"
+      },
+      {
+        "label": {
+          "es": "Mi canal de YouTube",
+          "en": "My YouTube channel"
+        },
+        "url": "https://www.youtube.com/@danielsinwifi/featured",
+        "icon": "fab fa-youtube"
+      }
+    ]
+  },
+  "contact": {
+    "intro": {
+      "es": "¿Tienes un proyecto en mente o quieres colaborar? Escríbeme por cualquiera de estos medios.",
+      "en": "Have a project in mind or want to collaborate? Reach me through any of these channels."
+    },
+    "location": {
+      "es": "Cartago, Costa Rica",
+      "en": "Cartago, Costa Rica"
+    },
+    "items": [
+      {
+        "type": "email",
+        "label": "Email",
+        "value": "jhonmararguellomartinez@gmail.com",
+        "url": "mailto:jhonmararguellomartinez@gmail.com?subject=Contacto%20desde%20tu%20portafolio",
+        "icon": "fas fa-envelope",
+        "footer": true
+      },
+      {
+        "type": "whatsapp",
+        "label": "WhatsApp",
+        "value": "+506 7046 9306",
+        "url": "https://wa.me/50670469306?text=Hola%20Daniel%2C%20vi%20tu%20portafolio",
+        "icon": "fab fa-whatsapp",
+        "footer": true
+      },
+      {
+        "type": "linkedin",
+        "label": "LinkedIn",
+        "value": "Daniel (Jhonmar) Argüello",
+        "url": "https://www.linkedin.com/in/daniel-arguello-6b0139235/",
+        "icon": "fab fa-linkedin",
+        "footer": true
+      },
+      {
+        "type": "github",
+        "label": "GitHub",
+        "value": "Jhnmr",
+        "url": "https://github.com/Jhnmr",
+        "icon": "fab fa-github",
+        "footer": true
+      },
+      {
+        "type": "youtube",
+        "label": "YouTube",
+        "value": "@danielsinwifi",
+        "url": "https://www.youtube.com/@danielsinwifi/featured",
+        "icon": "fab fa-youtube",
+        "footer": true
+      },
+      {
+        "type": "telegram",
+        "label": "Telegram",
+        "value": "+506 7046 9306",
+        "url": "https://t.me/+50670469306",
+        "icon": "fab fa-telegram",
+        "footer": false
+      }
+    ]
+  },
+  "ui": {
+    "es": {
+      "nav.about": "Sobre mí",
+      "nav.projects": "Proyectos",
+      "nav.skills": "Habilidades",
+      "nav.experience": "Experiencia",
+      "nav.education": "Educación",
+      "nav.certifications": "Certificados",
+      "nav.faith": "Fe",
+      "nav.contact": "Contacto",
+      "hero.cv": "Descargar mi CV",
+      "hero.contact": "Contáctame",
+      "projects.subtitle": "Algunos de mis trabajos, sincronizados con GitHub",
+      "projects.demo": "Ver demo",
+      "projects.code": "Ver código",
+      "projects.readme": "Leer README",
+      "projects.private": "Código privado",
+      "projects.inProgress": "En desarrollo",
+      "projects.updated": "Actualizado",
+      "skills.technical": "Técnicas",
+      "skills.tools": "Herramientas",
+      "skills.soft": "Blandas",
+      "skills.languages": "Idiomas",
+      "experience.present": "Presente",
+      "experience.more": "Ver más",
+      "experience.less": "Ver menos",
+      "certifications.view": "Ver certificado",
+      "certifications.verify": "Verificar",
+      "certifications.inProgress": "En curso",
+      "contact.title": "Contáctame",
+      "contact.location": "Ubicación",
+      "footer.rights": "Todos los derechos reservados.",
+      "footer.nav": "Navegación",
+      "footer.contact": "Contacto directo",
+      "modal.close": "Cerrar",
+      "loading": "Cargando…"
+    },
+    "en": {
+      "nav.about": "About",
+      "nav.projects": "Projects",
+      "nav.skills": "Skills",
+      "nav.experience": "Experience",
+      "nav.education": "Education",
+      "nav.certifications": "Certificates",
+      "nav.faith": "Faith",
+      "nav.contact": "Contact",
+      "hero.cv": "Download my CV",
+      "hero.contact": "Contact me",
+      "projects.subtitle": "Some of my work, synced with GitHub",
+      "projects.demo": "Live demo",
+      "projects.code": "View code",
+      "projects.readme": "Read README",
+      "projects.private": "Private code",
+      "projects.inProgress": "In progress",
+      "projects.updated": "Updated",
+      "skills.technical": "Technical",
+      "skills.tools": "Tools",
+      "skills.soft": "Soft skills",
+      "skills.languages": "Languages",
+      "experience.present": "Present",
+      "experience.more": "Show more",
+      "experience.less": "Show less",
+      "certifications.view": "View certificate",
+      "certifications.verify": "Verify",
+      "certifications.inProgress": "In progress",
+      "contact.title": "Contact me",
+      "contact.location": "Location",
+      "footer.rights": "All rights reserved.",
+      "footer.nav": "Navigation",
+      "footer.contact": "Direct contact",
+      "modal.close": "Close",
+      "loading": "Loading…"
+    }
+  }
+}

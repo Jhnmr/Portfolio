@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /admin/
+Sitemap: https://jhnmr.github.io/Portfolio/sitemap.xml

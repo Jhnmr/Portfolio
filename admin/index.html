@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="no-referrer">
+    <title>Panel · Portafolio</title>
+    <link rel="icon" href="../img/favicon.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="admin.css">
+    <script type="module" src="admin.js"></script>
+</head>
+<body>
+    <!-- Inicio de sesión -->
+    <main id="login" class="login">
+        <form id="login-form" class="login-card">
+            <h1><i class="fas fa-lock" aria-hidden="true"></i> Panel del portafolio</h1>
+            <p class="muted">Repositorio: <strong id="login-repo">…</strong></p>
+            <label for="token">Token de GitHub</label>
+            <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+            <label class="switch"><input id="remember" type="checkbox"><span>Recordar en este navegador</span></label>
+            <button type="submit" class="btn primary"><i class="fas fa-sign-in-alt" aria-hidden="true"></i> Entrar</button>
+            <p id="login-status" class="login-status" role="status"></p>
+
+            <details class="howto">
+                <summary>¿Cómo creo el token? (una sola vez)</summary>
+                <ol>
+                    <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a>.</li>
+                    <li>Nombre: <em>Panel portafolio</em>. Vencimiento: 90 días (o el que prefieras).</li>
+                    <li><strong>Repository access</strong> → <em>Only select repositories</em> → elige <strong>Portfolio</strong>. Si quieres importar repos privados, agrégalos también.</li>
+                    <li><strong>Permissions → Repository permissions → Contents</strong>: <em>Read and write</em>.</li>
+                    <li>Genera el token, cópialo y pégalo aquí.</li>
+                </ol>
+                <p class="muted">El token solo se guarda en este navegador y solo se envía a api.github.com. Nunca se sube al repo. Si lo pierdes o sospechas de él, bórralo en GitHub y crea otro.</p>
+            </details>
+        </form>
+    </main>
+
+    <!-- Panel -->
+    <div id="app" class="app" hidden>
+        <aside class="sidebar">
+            <div class="brand">
+                <img id="user-avatar" alt="" width="36" height="36">
+                <div>
+                    <strong id="user-name"></strong>
+                    <a id="repo-link" target="_blank" rel="noopener" class="muted small"></a>
+                </div>
+            </div>
+            <nav id="sections-nav" aria-label="Secciones"></nav>
+            <div class="sidebar-foot">
+                <a href="../" target="_blank" rel="noopener" class="btn ghost small"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Ver sitio</a>
+                <button id="logout" type="button" class="btn ghost small"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Salir</button>
+            </div>
+        </aside>
+
+        <div class="workspace">
+            <div class="topbar">
+                <span id="dirty-badge" class="dirty" hidden>Cambios sin publicar</span>
+                <div class="topbar-actions">
+                    <button id="toggle-preview" type="button" class="btn ghost" aria-pressed="false"><i class="fas fa-eye" aria-hidden="true"></i> Vista previa</button>
+                    <button id="discard" type="button" class="btn ghost" disabled><i class="fas fa-undo" aria-hidden="true"></i> Descartar</button>
+                    <button id="publish" type="button" class="btn primary" disabled><i class="fas fa-cloud-upload-alt" aria-hidden="true"></i> Publicar</button>
+                </div>
+            </div>
+            <div class="panes">
+                <section id="editor" class="editor" aria-live="polite"></section>
+                <section id="preview" class="preview" hidden>
+                    <iframe id="preview-frame" title="Vista previa del portafolio"></iframe>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <dialog id="repo-dialog" class="repo-dialog">
+        <h2><i class="fab fa-github" aria-hidden="true"></i> Importar repositorios</h2>
+        <p class="muted">Marca los que quieres mostrar. Los públicos se mantienen actualizados solos. De los privados solo se copia lo que tú decidas (nombre, descripción y README), nunca el código.</p>
+        <div id="repo-list" class="repo-list"></div>
+        <div class="row end">
+            <button id="repo-cancel" type="button" class="btn ghost">Cancelar</button>
+            <button id="repo-import" type="button" class="btn primary">Agregar seleccionados</button>
+        </div>
+    </dialog>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+</body>
+</html>
