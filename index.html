@@ -4,86 +4,74 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- SEO Meta Tags -->
-    <title>Daniel Argüello Martínez | Full Stack Developer & IT Support Specialist</title>
-    <meta name="description" content="Desarrollador de software full stack con experiencia en Java, JavaScript, Python, C# y PHP. Especializado en soluciones web prácticas y seguras. Disponible para proyectos innovadores.">
-    <meta name="keywords" content="desarrollador full stack, software developer, programador, Java, JavaScript, Python, PHP, Costa Rica, desarrollo web, IT support">
+    <!-- SEO: el contenido se carga desde data/content.json; estas etiquetas son el respaldo estático -->
+    <title>Daniel Argüello Martínez | Soporte Técnico Trilingüe y Desarrollador de Software</title>
+    <meta name="description" content="Portafolio de Daniel Argüello Martínez: soporte técnico trilingüe (ES/EN/FR) y desarrollo de software. Cartago, Costa Rica.">
     <meta name="author" content="Daniel Argüello Martínez">
     <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jhnmr.github.io/Portfolio/">
+    <meta name="theme-color" content="#6366f1">
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="profile">
     <meta property="og:url" content="https://jhnmr.github.io/Portfolio/">
-    <meta property="og:title" content="Daniel Argüello Martínez | Full Stack Developer">
-    <meta property="og:description" content="Desarrollador de software con pasión por crear soluciones digitales innovadoras y eficientes.">
-    <meta property="og:image" content="https://jhnmr.github.io/Portfolio/img/Daniel.png">
+    <meta property="og:title" content="Daniel Argüello Martínez | Portafolio">
+    <meta property="og:description" content="Soporte técnico trilingüe (ES/EN/FR) y desarrollo de software.">
+    <meta property="og:image" content="https://jhnmr.github.io/Portfolio/img/og.jpg">
+    <meta name="twitter:card" content="summary">
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://jhnmr.github.io/Portfolio/">
-    <meta property="twitter:title" content="Daniel Argüello Martínez | Full Stack Developer">
-    <meta property="twitter:description" content="Desarrollador de software con pasión por crear soluciones digitales innovadoras y eficientes.">
-    <meta property="twitter:image" content="https://jhnmr.github.io/Portfolio/img/Daniel.png">
+    <link rel="icon" href="img/favicon.ico" id="favicon">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dark-mode.css">
-    <!-- Font Awesome para iconos -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Aplica el tema guardado antes de pintar, para evitar parpadeo -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            } catch (e) { /* sin localStorage */ }
+        })();
+    </script>
+    <script type="module" src="js/main.js"></script>
 </head>
 <body>
-    <!-- Navbar -->
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
     <header>
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Principal">
             <div class="nav-container">
-                <!-- Logo -->
-                <div class="logo">
-                    <span class="logo-text">DA</span>
-                    <span class="logo-full">Portfolio</span>
-                </div>
+                <a class="logo" href="#inicio">
+                    <span class="logo-text" data-bind="logoShort">DA</span>
+                    <span class="logo-full" data-bind="logoText">Portfolio</span>
+                </a>
 
-                <!-- Menú hamburguesa para móvil -->
-                <div class="menu-btn">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
+                <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+                    <span></span><span></span><span></span>
+                </button>
 
-                <!-- Enlaces de navegación -->
-                <ul class="nav-links">
-                    <li><a href="#inicio" data-translate="nav-home"><i class="fas fa-home"></i> <span>Inicio</span></a></li>
-                    <li><a href="#sobre-mi" data-translate="nav-about"><i class="fas fa-user"></i> <span>Sobre Mí</span></a></li>
-                    <li><a href="#proyectos" data-translate="nav-projects"><i class="fas fa-code"></i> <span>Proyectos</span></a></li>
-                    <li><a href="#habilidades" data-translate="nav-skills"><i class="fas fa-tools"></i> <span>Habilidades</span></a></li>
-                    <li><a href="#experiencia" data-translate="nav-experience"><i class="fas fa-briefcase"></i> <span>Experiencia</span></a></li>
-                    <li><a href="#contacto" data-translate="nav-contact"><i class="fas fa-envelope"></i> <span>Contacto</span></a></li>
-                </ul>
+                <ul class="nav-links" id="nav-links"></ul>
 
-                <!-- Grupo de controles (idioma y tema) -->
                 <div class="navbar-controls">
-                    <!-- Selector de idioma -->
                     <div class="language-selector">
-                        <button class="lang-toggle" aria-label="Change language">
-                            <i class="fas fa-globe"></i>
+                        <button class="lang-toggle" type="button" aria-label="Cambiar idioma / Change language" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-globe" aria-hidden="true"></i>
                             <span class="current-lang">ES</span>
                         </button>
-                        <div class="lang-dropdown">
-                            <button class="lang-option" data-lang="es">
-                                <span class="flag">🇪🇸</span> Español
-                            </button>
-                            <button class="lang-option" data-lang="en">
-                                <span class="flag">🇺🇸</span> English
-                            </button>
+                        <div class="lang-dropdown" role="menu">
+                            <button class="lang-option" type="button" role="menuitem" data-lang="es">Español</button>
+                            <button class="lang-option" type="button" role="menuitem" data-lang="en">English</button>
                         </div>
                     </div>
-
-                    <!-- Switch de tema -->
                     <div class="theme-switch">
-                        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
-                            <i class="fas fa-sun"></i>
-                            <i class="fas fa-moon"></i>
+                        <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Cambiar tema claro/oscuro">
+                            <i class="fas fa-sun" aria-hidden="true"></i>
+                            <i class="fas fa-moon" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -91,700 +79,36 @@
         </nav>
     </header>
 
-    <!-- Hero Section -->
-    <section id="inicio" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1 data-translate="nombreCompleto">Daniel Argüello Martínez</h1>
-                <p class="typing-text" data-translate="titulo">Desarrollador de Software y Técnico en Soporte</p>
-                <p class="hero-tagline" data-translate="eslogan">Creando soluciones digitales prácticas y seguras con pasión por la innovación</p>
-                <div class="hero-buttons">
-                    <a href="Daniel_CV.pdf" class="btn btn-primary" download>
-                        <i class="fas fa-download"></i> <span data-translate="descargaCV">Descargar mi CV</span>
-                    </a>
-                    <a href="#contacto" class="btn btn-outline">
-                        <i class="fas fa-paper-plane"></i> <span data-translate="contactame">Contáctame</span>
-                    </a>
-                </div>
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/daniel-argüello-6b0139235/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://github.com/Jhnmr" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="mailto:jhonmararguellomartinez@gmail.com?subject=Contacto%20desde%20tu%20portafolio%20web" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="https://wa.me/50670469306?text=Hola%20Daniel,%20vi%20tu%20portafolio%20y%20me%20gustaría%20contactarte." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <main id="main">
+        <section id="inicio" class="hero">
+            <div class="container">
+                <div class="hero-content" id="hero">
+                    <h1>Daniel Argüello Martínez</h1>
+                    <p class="typing-text">Soporte Técnico Trilingüe y Desarrollador de Software</p>
+                    <noscript>
+                        <p>Activa JavaScript para ver el portafolio completo. Contacto:
+                            <a href="https://www.linkedin.com/in/daniel-arguello-6b0139235/">LinkedIn</a> ·
+                            <a href="https://github.com/Jhnmr">GitHub</a></p>
+                    </noscript>
                 </div>
             </div>
+        </section>
+        <div id="sections"></div>
+    </main>
+
+    <footer class="footer" id="footer"></footer>
+
+    <div class="modal" id="modal" hidden>
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <header class="modal-header">
+                <h2 id="modal-title"></h2>
+                <button type="button" class="modal-close" data-close aria-label="Cerrar"><i class="fas fa-times" aria-hidden="true"></i></button>
+            </header>
+            <div class="modal-body" id="modal-body"></div>
         </div>
-    </section>
+    </div>
 
-    <!-- Sobre Mí Section -->
-    <section id="sobre-mi" class="section">
-        <h2 class="section-title" data-translate="sobreMiTitulo">Sobre Mí</h2>
-        <div class="about-content">
-            <div class="about-img">
-                <img src="img/Daniel.png" alt="Daniel Argüello - Desarrollador Full Stack">
-            </div>
-            <div class="about-text">
-                <h3 data-translate="saludoInicial">¡Hola! Soy <span class="highlight">Daniel Argüello Martínez</span></h3>
-                <p data-translate="descripcionPersonal">Desarrollador de software full stack y técnico en soporte con experiencia práctica en resolución de problemas técnicos y desarrollo de aplicaciones robustas. Me especializo en crear soluciones digitales eficientes y seguras que transforman ideas en realidad.</p>
-                <p data-translate="descripcionAcademica">Actualmente curso Ingeniería en Computación en la Universidad Estatal a Distancia (UNED), complementando mi formación técnica con conocimientos sólidos en programación, arquitectura de software y metodologías ágiles.</p>
-                <div class="about-stats">
-                    <div class="stat-item">
-                        <i class="fas fa-code"></i>
-                        <h4 data-translate="estatProyectos">5+</h4>
-                        <p data-translate="estatProyectosDesc">Proyectos Completados</p>
-                    </div>
-                    <div class="stat-item">
-                        <i class="fas fa-laptop-code"></i>
-                        <h4 data-translate="estatLenguajes">6+</h4>
-                        <p data-translate="estatLenguajesDesc">Lenguajes de Programación</p>
-                    </div>
-                    <div class="stat-item">
-                        <i class="fas fa-language"></i>
-                        <h4 data-translate="estatIdiomas">4</h4>
-                        <p data-translate="estatIdiomasDesc">Idiomas</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-     
-
-
-
-
-
-    <!-- Proyectos Section -->
-    <section id="proyectos" class="section">
-        <h2 class="section-title" data-translate="proyectosTitulo">Proyectos</h2>
-        <p class="section-subtitle" data-translate="proyectosSubtitulo">Explora algunos de mis trabajos más destacados</p>
-        <div class="projects-carousel">
-            <!-- Proyecto 1: Tienda Virtual -->
-            <div class="project-slide">
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="image-loader">
-                            <i class="fas fa-spinner fa-spin"></i>
-                        </div>
-                        <img src="img/imagen1.png" alt="Tienda Virtual" loading="lazy" onerror="this.parentElement.classList.add('image-error')">
-                        <div class="image-fallback">
-                            <i class="fas fa-tools"></i>
-                            <p data-translate="trabajandoEn">Trabajando en este proyecto...</p>
-                        </div>
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://jhnmr.github.io/Store/" target="_blank" class="btn-project" aria-label="Ver demo">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-                                <a href="https://github.com/Jhnmr/Store" target="_blank" class="btn-project" aria-label="Ver código">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 data-translate="proyecto1Titulo">Tienda Virtual</h3>
-                        <p data-translate="proyecto1Desc">E-commerce con catálogo de productos y carrito de compras</p>
-                        <div class="project-tech">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                            <span>Others</span>                            
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Proyecto 2: App de Notas -->
-            <div class="project-slide">
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="image-loader">
-                            <i class="fas fa-spinner fa-spin"></i>
-                        </div>
-                        <img src="img/imagen2.png" alt="Aplicación de Notas" loading="lazy" onerror="this.parentElement.classList.add('image-error')">
-                        <div class="image-fallback">
-                            <i class="fas fa-tools"></i>
-                            <p data-translate="trabajandoEn">Trabajando en este proyecto...</p>
-                        </div>
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://github.com/Jhnmr/NotasApp" target="_blank" class="btn-project" aria-label="Ver código">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 data-translate="proyecto2Titulo">Gestor de Notas</h3>
-                        <p data-translate="proyecto2Desc">Aplicación de escritorio para gestión de notas personales</p>
-                        <div class="project-tech">
-                            <span>Java</span>
-                            <span>Swing</span>
-                            <span>SQLite</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Proyecto 3: Conversor de Divisas -->
-            <div class="project-slide">
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="image-loader">
-                            <i class="fas fa-spinner fa-spin"></i>
-                        </div>
-                        <img src="img/imagen3.png" alt="Conversor de Divisas" loading="lazy" onerror="this.parentElement.classList.add('image-error')">
-                        <div class="image-fallback">
-                            <i class="fas fa-tools"></i>
-                            <p data-translate="trabajandoEn">Trabajando en este proyecto...</p>
-                        </div>
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://github.com/Jhnmr/ConversorApp" target="_blank" class="btn-project" aria-label="Ver código">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 data-translate="proyecto3Titulo">Conversor de Divisas</h3>
-                        <p data-translate="proyecto3Desc">App móvil para conversión de monedas en tiempo real</p>
-                        <div class="project-tech">
-                            <span>Android Studio</span>
-                            <span>Java</span>
-                            <span>API Rest</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Proyecto 4: Sitio Barbería -->
-            <div class="project-slide">
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="image-loader">
-                            <i class="fas fa-spinner fa-spin"></i>
-                        </div>
-                        <img src="img/imagen4.png" alt="Sitio Barbería" loading="lazy" onerror="this.parentElement.classList.add('image-error')">
-                        <div class="image-fallback">
-                            <i class="fas fa-tools"></i>
-                            <p data-translate="trabajandoEn">Trabajando en este proyecto...</p>
-                        </div>
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://jhnmr.github.io/Salon/" target="_blank" class="btn-project" aria-label="Ver demo">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-                                <a href="https://github.com/Jhnmr/Barberia" target="_blank" class="btn-project" aria-label="Ver código">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 data-translate="proyecto4Titulo">Salón</h3>
-                        <p data-translate="proyecto4Desc">Sitio web para gestion de Barberia y Salones de Belleza</p>
-                        <div class="project-tech">
-                            <span>Blade</span>
-                            <span>JavaScript</span>
-                            <span>PHP</span>
-                            <span>Others</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Proyecto 5: Administrador de Tiempos -->
-            <div class="project-slide">
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="image-loader">
-                            <i class="fas fa-spinner fa-spin"></i>
-                        </div>
-                        <img src="img/imagen5.png" alt="Administrador de Tiempos" loading="lazy" onerror="this.parentElement.classList.add('image-error')">
-                        <div class="image-fallback">
-                            <i class="fas fa-tools"></i>
-                            <p data-translate="trabajandoEn">Trabajando en este proyecto...</p>
-                        </div>
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://github.com/Jhnmr/TimeManager" target="_blank" class="btn-project" aria-label="Ver código">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 data-translate="proyecto5Titulo">Gestor de Tiempos</h3>
-                        <p data-translate="proyecto5Desc">Sistema de gestión de tiempos libres con macros</p>
-                        <div class="project-tech">
-                            <span>Excel</span>
-                            <span>VBA</span>
-                            <span>Macros</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-            <!-- Proyecto 6: Este Portafolio -->
-            <div class="project-slide">
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="image-loader">
-                            <i class="fas fa-spinner fa-spin"></i>
-                        </div>
-                        <img src="img/imagen6.png" alt="Portafolio" loading="lazy" onerror="this.parentElement.classList.add('image-error')">
-                        <div class="image-fallback">
-                            <i class="fas fa-tools"></i>
-                            <p data-translate="trabajandoEn">Trabajando en este proyecto...</p>
-                        </div>
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://github.com/Jhnmr/Portfolio" target="_blank" class="btn-project" aria-label="Ver código">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 data-translate="proyecto5Titulo">Portafolio en linea</h3>
-                        <p data-translate="proyecto5Desc">Portafolio personal</p>
-                        <div class="project-tech">
-                            <span>JavaScript</span>
-                            <span>HTML</span>
-                            <span>CSS</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-        </div>
-
-        <!-- Botones de navegación del carrusel -->
-        <button class="carousel-button prev" aria-label="Proyecto anterior">
-            <i class="fas fa-chevron-left"></i>
-        </button>
-        <button class="carousel-button next" aria-label="Proyecto siguiente">
-            <i class="fas fa-chevron-right"></i>
-        </button>
-
-        <!-- Indicadores del carrusel -->
-        <div class="carousel-indicators">
-            <button class="carousel-dot active" data-slide="0" aria-label="Ir a proyecto 1"></button>
-            <button class="carousel-dot" data-slide="1" aria-label="Ir a proyecto 2"></button>
-            <button class="carousel-dot" data-slide="2" aria-label="Ir a proyecto 3"></button>
-            <button class="carousel-dot" data-slide="3" aria-label="Ir a proyecto 4"></button>
-            <button class="carousel-dot" data-slide="4" aria-label="Ir a proyecto 5"></button>
-        </div>
-    </section>
-
-      <!-- Fin Proyectos Seccion -->
-
-
-
-    <!-- Habilidades Section -->
-    <section id="habilidades" class="section">
-        <h2 class="section-title">Habilidades</h2>
-        <div class="skills-container">
-            <!-- Habilidades Técnicas -->
-            <div class="skill-category">
-                <h3>Habilidades Técnicas</h3>
-                <div class="skills-grid">
-                    <!-- Añade tus habilidades técnicas aquí -->
-                    <div class="skill">
-                        <i class="fab fa-php"></i>
-                        <span>PHP</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 70%"></div>
-                        </div>
-                    </div>
-                    <!-- Añade más habilidades -->
-                    <div class="skill">
-                        <i class="fab fa-js"></i>
-                        <span>JavaScript</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 60%"></div>
-                        </div>
-                    </div>
-                    <!-- Añade más habilidades -->
-                    <div class="skill">
-                        <i class="fab fa-microsoft"></i>
-                        <span>C#</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 50%"></div>
-                        </div>
-                    </div>
-                    <!-- Añade más habilidades -->
-                    <div class="skill">
-                        <i class="fab fa-python"></i>
-                        <span>Python</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 40%"></div>
-                        </div>
-                    </div>
-                    <!-- Añade más habilidades -->
-                    <div class="skill">
-                        <i class="fab fa-java"></i>
-                        <span>Java</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 60%"></div>
-                        </div>
-                    </div>
-                    <!-- Añade más habilidades -->
-                    <div class="skill">
-                        <i class="fab fa-code"></i>
-                        <span>C++</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 30%"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Habilidades Blandas -->
-            <div class="skill-category">
-                <h3>Habilidades Blandas</h3>
-                <div class="skills-grid">
-                     <!-- Trabajo en Equipo -->
-                    <div class="skill">
-                        <i class="fas fa-users"></i>
-                        <span>Trabajo en Equipo</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 95%"></div>
-                        </div>
-                    </div>
-                    
-                    <!-- Resolución de Problemas -->
-                    <div class="skill">
-                        <i class="fas fa-lightbulb"></i>
-                        <span>Resolución de Problemas</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 90%"></div>
-                        </div>
-                    </div>
-                    
-                    <!-- Comunicación -->
-                    <div class="skill">
-                        <i class="fas fa-comments"></i>
-                        <span>Comunicación</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                    
-                    <!-- Gestión del Tiempo -->
-                    <div class="skill">
-                        <i class="fas fa-clock"></i>
-                        <span>Gestión del Tiempo</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 90%"></div>
-                        </div>
-                    </div>
-                    <!-- Adaptabilidad -->
-                    <div class="skill">
-                        <i class="fas fa-random"></i>
-                        <span>Adaptabilidad</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 90%"></div>
-                        </div>
-                    </div>
-
-                    <!-- Pensamiento Crítico -->
-                    <div class="skill">
-                        <i class="fas fa-search"></i>
-                        <span>Pensamiento Crítico</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 95%"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Idiomas -->
-            <div class="skill-category">
-                <h3>Idiomas</h3>
-                <div class="skills-grid">
-                    <div class="skill">
-                        <i class="fas fa-language"></i>
-                        <span>Español - Nativo</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="skill">
-                        <i class="fas fa-language"></i>
-                        <span>Inglés</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 90%"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="skill">
-                        <i class="fas fa-language"></i>
-                        <span>Frances</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 50%"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="skill">
-                        <i class="fas fa-language"></i>
-                        <span>Hebreo</span>
-                        <div class="progress-bar">
-                            <div class="progress" style="width: 10%"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-        </div>
-    </section>
-
-    <!-- Experiencia Section -->
-    <section id="experiencia" class="section">
-        <h2 class="section-title">Experiencia Laboral</h2>
-        <div class="timeline-container">
-            <!-- Amazon Experience -->
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-header">
-                        <div class="timeline-date">Abr 2025 - Present</div>
-                        <h3>Amazon</h3>
-                        <span class="job-title">Trilingual SPS Associate (French) – Seller & Brand Support (VAR)</span>
-                    </div>
-                    <div class="timeline-preview">
-                        <p>Support for seller French Speakers in amazon</p>
-                        <button class="btn-expand" data-expand="edwards">Ver más</button>
-                    </div>
-                    <div class="timeline-details" id="edwards-details">
-                        <ul>
-                            <li>Technical support and troubleshooting</li>
-                            <li>Problem-solving: Ability to identify and solve problems efficiently</li>
-                            <li>Solving everyday problems through effective listening</li>
-                            <li>Being able to understand and share the customer's feelings.</li>
-                            <li>Expressing ideas clearly and effectively</li>
-                            <li>Having a good understanding of the products or services offered</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <span>Windows OS</span>
-                            <span>Active Directory</span>
-                            <span>ServiceNow</span>
-                            <span>Hardware Support</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Edwards Experience -->
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-header">
-                        <div class="timeline-date">Oct 2023 - Nov 2023</div>
-                        <h3>EDWARDS LIFESCIENCES</h3>
-                        <span class="job-title">INTERN</span>
-                    </div>
-                    <div class="timeline-preview">
-                        <p>Technical Support & IT Operations</p>
-                        <button class="btn-expand" data-expand="edwards">Ver más</button>
-                    </div>
-                    <div class="timeline-details" id="edwards-details">
-                        <ul>
-                            <li>Technical support and troubleshooting</li>
-                            <li>Active Directory Management</li>
-                            <li>Installation of equipment and software</li>
-                            <li>Service Now (ticketing) management</li>
-                            <li>Inventory control and management</li>
-                            <li>User support and training</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <span>Windows OS</span>
-                            <span>Active Directory</span>
-                            <span>ServiceNow</span>
-                            <span>Hardware Support</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Nueva experiencia -->
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-header">
-                        <div class="timeline-date">Ene 2023 - Jun 2023</div>
-                        <h3>FREELANCE</h3>
-                        <span class="job-title">Desarrollador Web</span>
-                    </div>
-                    <div class="timeline-preview">
-                        <p>Desarrollo de sitios web y aplicaciones</p>
-                        <button class="btn-expand" data-expand="freelance">Ver más</button>
-                    </div>
-                    <div class="timeline-details" id="freelance-details">
-                        <ul>
-                            <li>Desarrollo de sitios web responsivos</li>
-                            <li>Implementación de soluciones personalizadas</li>
-                            <li>Optimización de rendimiento</li>
-                            <li>Mantenimiento de sitios web</li>
-                        </ul>
-                        <div class="tech-stack">
-                            <span>HTML/CSS</span>
-                            <span>JavaScript</span>
-                            <span>React</span>
-                            <span>Node.js</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Actualizar sección de educación -->
-    <section id="educacion" class="section">
-        <h2 class="section-title" data-translate="educacion">Educación</h2>
-        <div class="education-grid">
-            <div class="education-card">
-                <div class="education-content">
-                    <h3 data-translate="covao">Colegio Vocacional de Artes y Oficios COVAO</h3>
-                    <p class="education-period" data-translate="covaoFecha">2021-2023</p>
-                    <p class="education-title">Técnico en Informática</p>
-                    <div class="education-details">
-                        <ul>
-                            <li>Bachillerato de Secundaria</li>
-                            <li>Técnico medio en desarrollo de Software</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="education-card">
-                <div class="education-content">
-                    <h3 data-translate="uned">Universidad Estatal a Distancia UNED</h3>
-                    <p class="education-period" data-translate="unedFecha">2024-Presente</p>
-                    <p class="education-title" data-translate="carrera">Ingeniería en Informática</p>
-                    <div class="education-details">
-                        <ul>
-                            <li>Primer año de carrera</li>
-                            <li>Enfoque en programación y desarrollo de software</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            
-        </div>
-    </section>
-
-
-
-    <!-- Contacto Section -->
-    <section id="contacto" class="section">
-        <h2 class="section-title" data-translate="contactoTitulo">Contáctame</h2>
-        <div class="contact-container">
-            <div class="contact-intro">
-                <p data-translate="contactoIntro">¿Tienes un proyecto en mente o quieres colaborar? ¡Me encantaría escucharte! Contáctame a través de cualquiera de estos medios:</p>
-            </div>
-            <div class="contact-grid">
-                <a href="mailto:jhonmararguellomartinez@gmail.com?subject=Contacto%20desde%20tu%20portafolio%20web&body=Hola%20Daniel,%0D%0A%0D%0AMe%20gustaría%20ponerme%20en%20contacto%20contigo%20para..." class="contact-card clickable" target="_blank" rel="noopener noreferrer">
-                    <i class="fas fa-envelope"></i>
-                    <h3 data-translate="email">Email</h3>
-                    <p>jhonmararguellomartinez@gmail.com</p>
-                    <span class="card-action">Enviar correo</span>
-                </a>
-                <a href="https://wa.me/50670469306?text=Hola%20Daniel,%20vi%20tu%20portafolio%20y%20me%20gustaría%20contactarte." class="contact-card clickable" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-whatsapp"></i>
-                    <h3>WhatsApp</h3>
-                    <p>+506 7046 9306</p>
-                    <span class="card-action">Abrir chat</span>
-                </a>
-                <div class="contact-card">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <h3 data-translate="ubicacion">Ubicación</h3>
-                    <p>Cartago, Costa Rica</p>
-                </div>
-                <a href="https://www.linkedin.com/in/daniel-argüello-6b0139235/" class="contact-card clickable" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-linkedin"></i>
-                    <h3>LinkedIn</h3>
-                    <p>Daniel Argüello M</p>
-                    <span class="card-action">Ver perfil</span>
-                </a>
-                <a href="https://github.com/Jhnmr" class="contact-card clickable" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github"></i>
-                    <h3>GitHub</h3>
-                    <p>Jhnmr</p>
-                    <span class="card-action">Ver repositorios</span>
-                </a>
-                <a href="https://t.me/+50670469306" class="contact-card clickable" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-telegram"></i>
-                    <h3>Telegram</h3>
-                    <p>+506 7046 9306</p>
-                    <span class="card-action">Enviar mensaje</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-main">
-                <div class="footer-info">
-                    <h3>Daniel Argüello Martínez</h3>
-                    <p data-translate="footer-description">Desarrollador de Software Full Stack</p>
-                    <p class="footer-tagline" data-translate="footer-tagline">Transformando ideas en soluciones digitales</p>
-                    <div class="footer-social">
-                        <a href="https://www.linkedin.com/in/daniel-argüello-6b0139235/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon-footer">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="https://github.com/Jhnmr" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-icon-footer">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="mailto:jhonmararguellomartinez@gmail.com?subject=Contacto%20desde%20tu%20portafolio%20web" aria-label="Email" class="social-icon-footer">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                        <a href="https://wa.me/50670469306?text=Hola%20Daniel,%20vi%20tu%20portafolio%20y%20me%20gustaría%20contactarte." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-icon-footer">
-                            <i class="fab fa-whatsapp"></i>
-                        </a>
-                        <a href="https://t.me/+50670469306" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="social-icon-footer">
-                            <i class="fab fa-telegram"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="footer-links">
-                    <div class="footer-section">
-                        <h4 data-translate="footer-navigation">Navegación</h4>
-                        <ul>
-                            <li><a href="#inicio" data-translate="nav-home">Inicio</a></li>
-                            <li><a href="#sobre-mi" data-translate="nav-about">Sobre Mí</a></li>
-                            <li><a href="#proyectos" data-translate="nav-projects">Proyectos</a></li>
-                            <li><a href="#habilidades" data-translate="nav-skills">Habilidades</a></li>
-                            <li><a href="#experiencia" data-translate="nav-experience">Experiencia</a></li>
-                            <li><a href="#contacto" data-translate="nav-contact">Contacto</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-section">
-                        <h4 data-translate="footer-contact">Contacto Directo</h4>
-                        <ul>
-                            <li><a href="mailto:jhonmararguellomartinez@gmail.com?subject=Contacto%20desde%20tu%20portafolio%20web">jhonmararguellomartinez@gmail.com</a></li>
-                            <li><a href="https://wa.me/50670469306?text=Hola%20Daniel,%20vi%20tu%20portafolio%20y%20me%20gustaría%20contactarte." target="_blank" rel="noopener noreferrer">+506 7046 9306</a></li>
-                            <li>Cartago, Costa Rica</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p class="copyright" data-translate="footer-copyright">&copy;Last update 2025, by Daniel Argüello Martínez. Todos los derechos reservados.</p>
-                <p class="made-with">Made with <i class="fas fa-heart"></i></p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="js/main.js"></script>
+    <script src="vendor/purify.min.js" defer></script>
 </body>
 </html>
-
-
-
