@@ -5,14 +5,14 @@
   },
   "site": {
     "name": "Daniel Argüello Martínez",
-    "logoShort": "DA",
+    "logoShort": "Jhonmar",
     "logoText": "Portfolio",
     "url": "https://jhnmr.github.io/Portfolio/",
     "githubUser": "Jhnmr",
     "repo": "Portfolio",
     "branch": "main",
     "sortProjectsByUpdate": true,
-    "favicon": "img/favicon.ico",
+    "favicon": "img/uploads/perfil-mxqpp73c.png",
     "photo": "img/daniel.webp",
     "photoAlt": {
       "es": "Foto de Daniel Argüello Martínez",
