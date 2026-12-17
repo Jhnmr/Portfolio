@@ -55,3 +55,7 @@ python3 -m http.server 8000
 2. Configura el DNS según https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site
 3. En el panel, sección **General**, cambia la *URL pública del sitio*.
 4. Actualiza las URL de `index.html` (canonical y og), `robots.txt` y `sitemap.xml`.
+
+## Licencia
+
+Código privado. Todos los derechos reservados: se puede ver como muestra de trabajo, pero no copiar ni usar sin permiso. Ver [LICENSE](LICENSE).

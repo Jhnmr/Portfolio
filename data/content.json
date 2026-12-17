@@ -194,8 +194,8 @@
         "es": "Plataforma de reservas para salones de belleza y barberías: servicios, estilistas, horarios, citas y panel para cada rol.",
         "en": "Booking platform for beauty salons and barbershops: services, stylists, schedules, appointments and a dashboard for each role."
       },
-      "image": "img/imagen4.jpg",
-      "demo": "",
+      "image": "img/uploads/salon.webp",
+      "demo": "https://jhnmr.github.io/Salon/",
       "tech": [
         "Laravel 12",
         "React 19",
