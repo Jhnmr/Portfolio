@@ -119,7 +119,7 @@
         "es": "Tienda en línea modular: catálogo con variantes, carrito, pedidos, pagos configurables, cupones, varios países y monedas, y panel de administración.",
         "en": "Modular online store: catalog with variants, cart, orders, configurable payments, coupons, multiple countries and currencies, and an admin panel."
       },
-      "image": "img/imagen1.webp",
+      "image": "img/uploads/store.webp",
       "demo": "",
       "tech": [
         "Laravel 13",
@@ -144,7 +144,7 @@
         "es": "Seguimiento de envíos y transportistas: app móvil para el repartidor con foto y firma, mapa en vivo, pagos por entrega y API con webhooks para la tienda.",
         "en": "Shipment and courier tracking: mobile app for drivers with photo and signature proof, live map, per-delivery pay and an API with webhooks for the store."
       },
-      "image": "",
+      "image": "img/uploads/rastreo.webp",
       "demo": "",
       "tech": [
         "Laravel 13",
