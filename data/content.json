@@ -145,7 +145,7 @@
         "en": "Shipment and courier tracking: mobile app for drivers with photo and signature proof, live map, per-delivery pay and an API with webhooks for the store."
       },
       "image": "img/uploads/rastreo.webp",
-      "demo": "",
+      "demo": "https://rastreo-demo.onrender.com/seguimiento/TRK-MUESTRA2",
       "tech": [
         "Laravel 13",
         "PHP 8.4",
