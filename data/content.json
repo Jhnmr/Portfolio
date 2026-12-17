@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "updatedAt": "2026-12-16"
+    "updatedAt": "2026-12-17"
   },
   "site": {
     "name": "Daniel Argüello Martínez",
@@ -116,15 +116,114 @@
         "en": "Online Store"
       },
       "description": {
-        "es": "E-commerce con catálogo de productos y carrito de compras.",
-        "en": "E-commerce with product catalog and shopping cart."
+        "es": "Tienda en línea modular: catálogo con variantes, carrito, pedidos, pagos configurables, cupones, varios países y monedas, y panel de administración.",
+        "en": "Modular online store: catalog with variants, cart, orders, configurable payments, coupons, multiple countries and currencies, and an admin panel."
       },
       "image": "img/imagen1.webp",
-      "demo": "https://jhnmr.github.io/Store/",
+      "demo": "",
       "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
+        "Laravel 13",
+        "PHP 8.4",
+        "Bootstrap 5",
+        "MySQL",
+        "Docker"
+      ],
+      "status": "in-progress",
+      "readme": "",
+      "pinned": false
+    },
+    {
+      "id": "rastreo",
+      "visibility": "public",
+      "repo": "Rastreo",
+      "title": {
+        "es": "Rastreo de entregas",
+        "en": "Delivery Tracking"
+      },
+      "description": {
+        "es": "Seguimiento de envíos y transportistas: app móvil para el repartidor con foto y firma, mapa en vivo, pagos por entrega y API con webhooks para la tienda.",
+        "en": "Shipment and courier tracking: mobile app for drivers with photo and signature proof, live map, per-delivery pay and an API with webhooks for the store."
+      },
+      "image": "",
+      "demo": "",
+      "tech": [
+        "Laravel 13",
+        "PHP 8.4",
+        "Leaflet",
+        "Bootstrap 5",
+        "Docker"
+      ],
+      "status": "completed",
+      "readme": "",
+      "pinned": false
+    },
+    {
+      "id": "salon",
+      "visibility": "public",
+      "repo": "Salon",
+      "title": {
+        "es": "Salón y Barbería",
+        "en": "Salon & Barbershop"
+      },
+      "description": {
+        "es": "Plataforma de reservas para salones de belleza y barberías: servicios, estilistas, horarios, citas y panel para cada rol.",
+        "en": "Booking platform for beauty salons and barbershops: services, stylists, schedules, appointments and a dashboard for each role."
+      },
+      "image": "img/imagen4.jpg",
+      "demo": "",
+      "tech": [
+        "Laravel 12",
+        "React 19",
+        "Tailwind CSS",
+        "Docker"
+      ],
+      "status": "in-progress",
+      "readme": "",
+      "pinned": false
+    },
+    {
+      "id": "tiempos",
+      "visibility": "public",
+      "repo": "Tiempos",
+      "title": {
+        "es": "Tiempos de producción",
+        "en": "Production Downtime"
+      },
+      "description": {
+        "es": "Cronómetro de ciclos y registro de tiempos inactivos por línea, con resumen de disponibilidad, gráficos y exportación a CSV.",
+        "en": "Cycle timer and downtime log per production line, with availability summary, charts and CSV export."
+      },
+      "image": "img/uploads/tiempos.webp",
+      "demo": "https://jhnmr.github.io/Tiempos/",
+      "tech": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Vitest"
+      ],
+      "status": "completed",
+      "readme": "",
+      "pinned": false
+    },
+    {
+      "id": "calendar",
+      "visibility": "public",
+      "repo": "Calendar",
+      "title": {
+        "es": "Calendario bíblico",
+        "en": "Biblical Calendar"
+      },
+      "description": {
+        "es": "Calendario con meses lunares calculados por ubicación, fases de la luna, festividades, conteo del Omer y exportación a PDF.",
+        "en": "Calendar with lunar months calculated by location, moon phases, feasts, Omer count and PDF export."
+      },
+      "image": "img/uploads/calendar.webp",
+      "demo": "https://jhnmr.github.io/Calendar/",
+      "tech": [
+        "JavaScript",
+        "Bootstrap 5",
+        "Astronomy Engine",
+        "jsPDF"
       ],
       "status": "completed",
       "readme": "",
@@ -135,19 +234,20 @@
       "visibility": "public",
       "repo": "NotasApp",
       "title": {
-        "es": "Gestor de Notas",
-        "en": "Notes Manager"
+        "es": "Clippings",
+        "en": "Clippings"
       },
       "description": {
-        "es": "Aplicación de escritorio para gestionar notas personales.",
-        "en": "Desktop application to manage personal notes."
+        "es": "App de escritorio para guardar plantillas de texto con variables y copiarlas listas con un clic.",
+        "en": "Desktop app to store text templates with variables and copy them ready to use in one click."
       },
-      "image": "img/imagen2.png",
+      "image": "img/uploads/clippings.webp",
       "demo": "",
       "tech": [
         "Java",
         "Swing",
-        "SQLite"
+        "FlatLaf",
+        "Gradle"
       ],
       "status": "completed",
       "readme": "",
@@ -156,67 +256,20 @@
     {
       "id": "conversor",
       "visibility": "public",
-      "repo": "ConversorApp",
+      "repo": "Conversor_de_divisas",
       "title": {
         "es": "Conversor de Divisas",
         "en": "Currency Converter"
       },
       "description": {
-        "es": "App móvil para convertir monedas en tiempo real.",
-        "en": "Mobile app for real-time currency conversion."
+        "es": "App Android para convertir entre cinco monedas, entre ellas colones y dólares.",
+        "en": "Android app to convert between five currencies, including Costa Rican colones and US dollars."
       },
       "image": "img/imagen3.png",
       "demo": "",
       "tech": [
-        "Android Studio",
         "Java",
-        "API REST"
-      ],
-      "status": "completed",
-      "readme": "",
-      "pinned": false
-    },
-    {
-      "id": "salon",
-      "visibility": "public",
-      "repo": "Barberia",
-      "title": {
-        "es": "Salón y Barbería",
-        "en": "Salon & Barbershop"
-      },
-      "description": {
-        "es": "Sitio web para gestionar barberías y salones de belleza, con citas por WhatsApp.",
-        "en": "Website to manage barbershops and beauty salons, with WhatsApp appointments."
-      },
-      "image": "img/imagen4.jpg",
-      "demo": "https://jhnmr.github.io/Salon/",
-      "tech": [
-        "PHP",
-        "Laravel",
-        "Blade",
-        "JavaScript"
-      ],
-      "status": "completed",
-      "readme": "",
-      "pinned": false
-    },
-    {
-      "id": "timemanager",
-      "visibility": "public",
-      "repo": "TimeManager",
-      "title": {
-        "es": "Gestor de Tiempos",
-        "en": "Time Manager"
-      },
-      "description": {
-        "es": "Sistema de gestión de tiempos libres con macros.",
-        "en": "Free-time management system built with macros."
-      },
-      "image": "img/imagen5.png",
-      "demo": "",
-      "tech": [
-        "Excel",
-        "VBA"
+        "Android"
       ],
       "status": "completed",
       "readme": "",
