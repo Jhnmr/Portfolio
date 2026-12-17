@@ -120,7 +120,7 @@
         "en": "Modular online store: catalog with variants, cart, orders, configurable payments, coupons, multiple countries and currencies, and an admin panel."
       },
       "image": "img/uploads/store.webp",
-      "demo": "",
+      "demo": "https://tienda-demo-ofse.onrender.com",
       "tech": [
         "Laravel 13",
         "PHP 8.4",
