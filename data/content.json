@@ -158,6 +158,31 @@
       "pinned": false
     },
     {
+      "id": "importa",
+      "visibility": "private",
+      "repo": "Importa",
+      "title": {
+        "es": "Cotizador de vehículos importados",
+        "en": "Imported Vehicle Calculator"
+      },
+      "description": {
+        "es": "Calcula si vale la pena importar un vehículo: impuestos por país, nacionalización y tipo de cambio en vivo, comparación de cotizaciones, seguimiento de compras y modo agencia.",
+        "en": "Works out whether importing a vehicle pays off: per-country taxes, customs clearance and live exchange rates, quote comparison, purchase tracking and an agency mode."
+      },
+      "image": "img/uploads/importa.webp",
+      "demo": "https://importa-8a77.netlify.app/",
+      "tech": [
+        "Next.js 16",
+        "TypeScript",
+        "Tailwind CSS",
+        "Recharts",
+        "Vitest"
+      ],
+      "status": "in-progress",
+      "readme": "",
+      "pinned": false
+    },
+    {
       "id": "salon",
       "visibility": "public",
       "repo": "Salon",
