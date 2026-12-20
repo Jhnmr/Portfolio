@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "updatedAt": "2026-12-17"
+    "updatedAt": "2026-12-20"
   },
   "site": {
     "name": "Daniel Argüello Martínez",
@@ -179,6 +179,32 @@
         "Vitest"
       ],
       "status": "in-progress",
+      "readme": "",
+      "pinned": false
+    },
+    {
+      "id": "caja",
+      "visibility": "private",
+      "repo": "Caja",
+      "title": {
+        "es": "Caja · punto de venta sin internet",
+        "en": "Caja · Offline Point of Sale"
+      },
+      "description": {
+        "es": "Punto de venta para pulperías y minisúpers que funciona sin conexión: lector de código de barras, cobro con vuelto, caja diaria con arqueo, fiado, proveedores, reportes con impuestos por país y sincronización cuando vuelve el internet.",
+        "en": "Point of sale for corner stores and mini markets that works offline: barcode scanning, cash with change, daily register close, store credit, suppliers, per-country tax reports and sync when the connection comes back."
+      },
+      "image": "img/uploads/caja.webp",
+      "demo": "https://jhnmr.github.io/Portfolio/demos/caja/",
+      "tech": [
+        "React 19",
+        "TypeScript",
+        "IndexedDB",
+        "PWA",
+        "Tailwind CSS",
+        "Vitest"
+      ],
+      "status": "completed",
       "readme": "",
       "pinned": false
     },
